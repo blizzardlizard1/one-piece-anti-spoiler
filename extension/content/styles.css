@@ -1,0 +1,159 @@
+/* Spoiler Blocker Styles */
+
+/* Blur effect for spoiler content */
+.spoiler-blurred {
+  filter: blur(10px);
+  transition: filter 0.3s ease;
+  pointer-events: none;
+}
+
+.spoiler-blurred * {
+  user-select: none !important;
+}
+
+/* Overlay container */
+.spoiler-blocker-overlay {
+  position: absolute !important;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(2px);
+  z-index: 9999 !important;
+  border-radius: 8px;
+  pointer-events: auto;
+}
+
+/* Overlay content */
+.spoiler-blocker-content {
+  text-align: center;
+  padding: 30px;
+  max-width: 400px;
+}
+
+.spoiler-blocker-icon {
+  font-size: 48px;
+  margin-bottom: 15px;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+.spoiler-blocker-title {
+  font-size: 20px;
+  font-weight: bold;
+  color: #ff6b6b;
+  margin-bottom: 8px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.spoiler-blocker-subtitle {
+  font-size: 14px;
+  color: #aaa;
+  margin-bottom: 20px;
+}
+
+/* Reveal button */
+.spoiler-blocker-reveal {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  padding: 12px 30px;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+.spoiler-blocker-reveal:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+}
+
+.spoiler-blocker-reveal:active {
+  transform: translateY(0);
+}
+
+/* Twitter-specific adjustments */
+.spoiler-blocker-twitter {
+  border-radius: 16px;
+}
+
+/* Reddit-specific adjustments */
+shreddit-post.spoiler-blurred,
+[data-testid="post-container"].spoiler-blurred {
+  position: relative;
+  min-height: 200px;
+}
+
+/* Ensure overlay works on Reddit's shadow DOM */
+shreddit-post .spoiler-blocker-overlay {
+  border-radius: 12px;
+}
+
+/* Compact mode for smaller spoilers */
+@media (max-width: 768px) {
+  .spoiler-blocker-content {
+    padding: 20px;
+  }
+  
+  .spoiler-blocker-icon {
+    font-size: 36px;
+  }
+  
+  .spoiler-blocker-title {
+    font-size: 18px;
+  }
+  
+  .spoiler-blocker-subtitle {
+    font-size: 13px;
+  }
+  
+  .spoiler-blocker-reveal {
+    padding: 10px 25px;
+    font-size: 14px;
+  }
+}
+
+/* Animation for overlay appearance */
+.spoiler-blocker-overlay {
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Confidence indicator (optional, for debugging) */
+[data-spoiler-confidence]::after {
+  content: attr(data-spoiler-confidence);
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: rgba(255, 107, 107, 0.9);
+  color: white;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: bold;
+  z-index: 10000;
+  display: none; /* Hidden by default, enable for debugging */
+}
